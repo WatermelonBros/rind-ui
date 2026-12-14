@@ -149,7 +149,7 @@ function Root(all: ListboxRootProps) {
     onValueChange: p["onValueChange"] as ((v: unknown, d: unknown) => void) | undefined,
     onAction,
   }
-  const { service } = useMachine(
+  const { service, view } = useMachine(
     listboxMachine,
     {
       collection,
@@ -180,7 +180,6 @@ function Root(all: ListboxRootProps) {
     },
     env,
   )
-  const view = service.view()
   const [mounted, setMounted] = useState<{
     label: boolean
     empty: boolean

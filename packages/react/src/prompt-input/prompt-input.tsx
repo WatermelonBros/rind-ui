@@ -285,8 +285,7 @@ function Root(all: PromptInputRootProps) {
       latest.current.onAttachmentsChange?.(v, { reason: promptAttachmentsReason(d.event) }),
   }
   // Sound: `props` is the machine's props (the React-only ones are split off above).
-  const { service } = useMachine(promptInputMachine, props as never, env)
-  const view = service.view()
+  const { service, view } = useMachine(promptInputMachine, props as never, env)
   const value = (view.values.value as string | undefined) ?? ""
   const attachments = (view.values.attachments as readonly PromptAttachment[] | undefined) ?? EMPTY
   const context = view.context

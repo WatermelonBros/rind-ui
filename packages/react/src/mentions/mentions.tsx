@@ -269,9 +269,8 @@ function Root({
       }
     },
   }
-  const { service } = useMachine(mentionsMachine, machineProps, env)
+  const { service, view } = useMachine(mentionsMachine, machineProps, env)
   svc.current = service
-  const view = service.view()
   const open = view.matches("open")
   const match = view.context.match
   useIsoLayoutEffect(placeCaret)

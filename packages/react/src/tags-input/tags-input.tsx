@@ -314,9 +314,8 @@ function Root(all: TagsInputRootProps) {
     onInputValueChange: (t: string, d: { event: { type: string } }) =>
       latest.current.onInputValueChange?.(t, { reason: reasonOf(d.event.type, false) }),
   }
-  const { service } = useMachine(tagsInputMachine, props as never, env)
+  const { service, view } = useMachine(tagsInputMachine, props as never, env)
   svc.current = service as never
-  const view = service.view()
   const open = view.state === "suggesting"
   const [present, setPresent] = useState(false)
   // Known after mount: the server render and hydration never carry `popover`.
