@@ -316,7 +316,7 @@ function Root(all: TreeViewRootProps) {
   )
   const latest = useRef(all)
   latest.current = all
-  const { service } = useMachine(
+  const { service, view } = useMachine(
     treeViewMachine,
     {
       tree,
@@ -363,7 +363,6 @@ function Root(all: TreeViewRootProps) {
     },
     env,
   )
-  const view = service.view()
   const [mounted, setMounted] = useState<{
     label: boolean
     empty: boolean

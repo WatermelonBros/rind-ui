@@ -221,7 +221,7 @@ function Root(all: GridListRootProps) {
     onValueChange: p["onValueChange"] as ((v: unknown, d: unknown) => void) | undefined,
     onAction: all.onAction,
   }
-  const { service } = useMachine(
+  const { service, view } = useMachine(
     gridListMachine,
     {
       collection,
@@ -262,7 +262,6 @@ function Root(all: GridListRootProps) {
     autoFocused.current = true
     service.send({ type: "FOCUS", modality: env.modality.modality() })
   }, [all.autoFocus, collection, service, env])
-  const view = service.view()
   const [label, setLabel] = useState(false)
   const [descriptions, setDescriptions] = useState<ReadonlySet<CollectionKey>>(new Set())
   const [mountDescription] = useState(

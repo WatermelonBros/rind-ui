@@ -195,7 +195,7 @@ function Root(all: TagGroupRootProps) {
     onRemove,
     onAction,
   }
-  const { service } = useMachine(
+  const { service, view } = useMachine(
     tagGroupMachine,
     {
       collection,
@@ -224,7 +224,6 @@ function Root(all: TagGroupRootProps) {
     },
     env,
   )
-  const view = service.view()
   const [mounted, setMounted] = useState({ label: false, description: false })
   const [mount] = useState(
     () => (part: "label" | "description", on: boolean) =>

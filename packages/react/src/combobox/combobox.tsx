@@ -349,7 +349,7 @@ function Root(all: ComboboxRootProps) {
   const results = openNow ? live : frozen.current
   const stale = isStale({ itemsQuery: all.itemsQuery, query })
 
-  const { service } = useMachine(
+  const { service, view } = useMachine(
     // Sound: both definitions come from one setup (same props, events, context and values).
     (inline ? inlineComboboxMachine : comboboxMachine) as typeof comboboxMachine,
     {
@@ -462,7 +462,6 @@ function Root(all: ComboboxRootProps) {
     document.addEventListener("reset", onReset)
     return () => document.removeEventListener("reset", onReset)
   }, [freeText, inline, env, ids.input, service])
-  const view = service.view()
   const open = view.matches("open")
   const [present, setPresent] = useState(false)
   // Known after mount: the server render and hydration never carry `popover`.
