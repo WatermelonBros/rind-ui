@@ -1,5 +1,11 @@
 # @rind-ui/svelte
 
+## 1.4.2
+
+### Patch Changes
+
+- @rind-ui/core@1.4.2
+
 ## 1.4.1
 
 ### Patch Changes
