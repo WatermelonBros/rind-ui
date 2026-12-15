@@ -1,5 +1,9 @@
 # @rind-ui/theme
 
+## 1.4.2
+
+No changes in this release.
+
 ## 1.4.1
 
 ### Patch Changes
